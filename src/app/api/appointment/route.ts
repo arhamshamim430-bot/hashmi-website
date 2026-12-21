@@ -16,8 +16,8 @@ function resolveCrmWebhookUrl(): string {
     /\/+$/,
     '',
   );
-  const tenantSlug = process.env.CRM_TENANT_SLUG?.trim() || 'hashmi-dental-nazimabad';
-  const formSlug = process.env.CRM_FORM_SLUG?.trim() || 'dental-medical-history';
+  const tenantSlug = process.env.CRM_TENANT_SLUG?.trim() || 'hashmi-dental-clinic';
+  const formSlug = process.env.CRM_FORM_SLUG?.trim() || 'new-patient-intake';
   return `${crmApiUrl}/api/public/form/${encodeURIComponent(tenantSlug)}/${encodeURIComponent(formSlug)}`;
 }
 
