@@ -8,16 +8,17 @@ function clean(value: unknown, maxLen: number): string {
   return value.replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, maxLen);
 }
 
-function resolveCrmWebhookUrl(): string | null {
+function resolveCrmWebhookUrl(): string {
   const direct = process.env.APPOINTMENT_WEBHOOK_URL?.trim();
   if (direct) return direct;
 
-  const crmApiUrl = process.env.CRM_API_URL?.trim();
-  if (!crmApiUrl) return null;
-
+  const crmApiUrl = (process.env.CRM_API_URL?.trim() || 'https://app.orbitixflow.com').replace(
+    /\/+$/,
+    '',
+  );
   const tenantSlug = process.env.CRM_TENANT_SLUG?.trim() || 'hashmi-dental-nazimabad';
   const formSlug = process.env.CRM_FORM_SLUG?.trim() || 'dental-medical-history';
-  return `${crmApiUrl.replace(/\/+$/, '')}/api/public/form/${encodeURIComponent(tenantSlug)}/${encodeURIComponent(formSlug)}`;
+  return `${crmApiUrl}/api/public/form/${encodeURIComponent(tenantSlug)}/${encodeURIComponent(formSlug)}`;
 }
 
 export async function POST(request: Request) {
