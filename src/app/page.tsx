@@ -77,7 +77,7 @@ export default function HomePage() {
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-[17px]">
-              At <strong className="font-semibold text-slate-950">{CLINIC_INFO.fullName}</strong>,
+              At <strong className="font-semibold text-slate-950">{CLINIC_INFO.name}</strong>,
               every visit is calm, hygienic, and clearly explained — from painless root canals with
               Dr. Uzair and gentle first-time care with Dr. Hamza to dedicated female care with Dr.
               Hiraz.
@@ -362,35 +362,52 @@ export default function HomePage() {
           <div className="grid gap-6 md:grid-cols-3">
             {DOCTORS_TEAM.map((doc, idx) => (
               <GentleReveal key={doc.id} delay={idx * 0.05}>
-                <SubtleCard className="flex h-full flex-col justify-between rounded-3xl border border-slate-200 bg-slate-50/60 p-7 shadow-xs transition-colors hover:bg-white">
+                <SubtleCard className="group flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm transition-shadow hover:shadow-lg">
                   <div>
-                    <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-                      <span className="font-serif text-3xl text-slate-950 italic">{doc.name}</span>
-                      <span
-                        className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase ${
-                          doc.isFemaleDentist
-                            ? 'bg-slate-900 text-white'
-                            : 'border border-teal-200 bg-teal-50 text-teal-800'
-                        }`}
-                      >
-                        {doc.isFemaleDentist ? 'Female Dentist' : 'Dental Surgeon'}
-                      </span>
+                    {/* Official Clinic Doctor Poster (bottom booking bar cleanly removed) */}
+                    <div className="relative aspect-[10/11] w-full overflow-hidden border-b border-slate-200/80 bg-white">
+                      <Image
+                        src={doc.image}
+                        alt={`${doc.name} — ${doc.title} at Hashmi Dental Clinic`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
                     </div>
 
-                    <p className="mt-4 text-xs font-bold tracking-wide text-teal-800 uppercase">
-                      {doc.specialtyBadge}
-                    </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{doc.bio}</p>
+                    {/* Doctor Details */}
+                    <div className="p-6 pb-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="font-serif text-[26px] leading-tight text-slate-950 italic">
+                          {doc.name}
+                        </h3>
+                        <span
+                          className={`rounded-full px-3 py-1 text-[10px] font-bold tracking-wide uppercase ${
+                            doc.isFemaleDentist
+                              ? 'bg-slate-900 text-white'
+                              : 'border border-teal-200 bg-teal-50 text-teal-800'
+                          }`}
+                        >
+                          {doc.isFemaleDentist ? 'Female Dentist' : doc.title}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-xs font-bold tracking-wide text-teal-800 uppercase">
+                        {doc.specialtyBadge}
+                      </p>
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{doc.bio}</p>
+                    </div>
                   </div>
 
-                  <div className="mt-6 border-t border-slate-200/80 pt-4">
-                    <Link
-                      href={`/book?doctor=${encodeURIComponent(doc.name)}`}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-teal-700"
-                    >
-                      Request Appointment with {doc.name}
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
+                  <div className="px-6 pb-6">
+                    <div className="border-t border-slate-200/80 pt-4">
+                      <Link
+                        href={`/book?doctor=${encodeURIComponent(doc.name)}`}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-teal-700"
+                      >
+                        Book with {doc.name}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
                   </div>
                 </SubtleCard>
               </GentleReveal>

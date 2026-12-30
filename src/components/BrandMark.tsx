@@ -19,7 +19,7 @@ export function BrandMark() {
           Hashmi Dental Clinic
         </span>
         <span className="block text-[11px] font-semibold tracking-[0.12em] text-teal-800 uppercase">
-          Nazimabad · Karachi
+          Karachi
         </span>
       </div>
     </div>

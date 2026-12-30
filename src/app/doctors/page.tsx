@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Check, Star } from 'lucide-react';
 import {
@@ -12,7 +13,7 @@ import { GentleReveal, SubtleCard } from '@/components/MotionPrimitives';
 export const metadata: Metadata = {
   title: 'Our Doctors & Clinic Standards',
   description:
-    'Meet Dr. Hamza, Dr. Uzair, and Dr. Hiraz (Female Dentist) at Hashmi Dental Clinic, Block 1 Nazimabad, Karachi.',
+    'Meet Dr. Uzair Ahmed, Dr. Hiraz Owais (Female Dentist), and Dr. Hamza Waheed at Hashmi Dental Clinic, Block 1 Nazimabad, Karachi.',
 };
 
 export default function DoctorsPage() {
@@ -32,8 +33,8 @@ export default function DoctorsPage() {
               </span>
             </h1>
             <p className="text-base leading-relaxed text-slate-600">
-              Our patients frequently recommend our doctors by name — from calm first-time
-              consultations and painless root canals to dedicated female dental care.
+              Our patients frequently recommend our doctors by name — from painless root canals
+              and dedicated female dental care to calm first-time consultations.
             </p>
           </GentleReveal>
         </div>
@@ -44,65 +45,79 @@ export default function DoctorsPage() {
         <div className="mx-auto max-w-6xl space-y-8 px-4 py-14 sm:px-6 lg:py-20">
           {DOCTORS_TEAM.map((doc, idx) => (
             <GentleReveal key={doc.id} delay={idx * 0.05}>
-              <SubtleCard className="rounded-3xl border border-slate-200/90 bg-white p-7 shadow-sm sm:p-10">
-                <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-                  <div className="lg:col-span-8">
-                    <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-slate-200 pb-4">
-                      <div>
-                        <h2 className="font-serif text-3xl text-slate-950 italic">{doc.name}</h2>
-                        <p className="mt-1 text-xs font-bold tracking-wider text-teal-800 uppercase">
-                          {doc.role}
-                        </p>
-                      </div>
-                      <span
-                        className={`rounded-full px-3.5 py-1 text-xs font-bold ${
-                          doc.isFemaleDentist
-                            ? 'bg-slate-900 text-white'
-                            : 'border border-teal-200 bg-teal-50 text-teal-800'
-                        }`}
-                      >
-                        {doc.specialtyBadge}
-                      </span>
+              <SubtleCard className="group overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm transition-shadow hover:shadow-md">
+                <div className="grid items-center lg:grid-cols-12">
+                  {/* Left Official Clinic Doctor Poster */}
+                  <div className="flex items-center justify-center border-b border-slate-200/80 bg-slate-50/70 p-4 sm:p-6 lg:col-span-5 lg:h-full lg:border-r lg:border-b-0">
+                    <div className="relative aspect-[10/11] w-full max-w-[400px] overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+                      <Image
+                        src={doc.image}
+                        alt={`${doc.name} — ${doc.title} at Hashmi Dental Clinic`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 400px"
+                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
                     </div>
-
-                    <p className="mt-5 text-sm leading-relaxed text-slate-600 sm:text-base">
-                      {doc.bio}
-                    </p>
-
-                    <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-                      {doc.approachPoints.map((point) => (
-                        <li
-                          key={point}
-                          className="flex items-start gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3.5 text-xs leading-relaxed text-slate-700"
-                        >
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
 
-                  <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/90 p-6 lg:col-span-4">
+                  {/* Right Clinical Profile */}
+                  <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
                     <div>
-                      <p className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
-                        Patients Visit {doc.name} For
+                      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
+                        <div>
+                          <h2 className="font-serif text-3xl text-slate-950 italic sm:text-4xl">
+                            {doc.name}
+                          </h2>
+                          <p className="mt-1 text-xs font-bold tracking-wider text-teal-800 uppercase">
+                            {doc.role}
+                          </p>
+                        </div>
+                        <span
+                          className={`rounded-full px-3.5 py-1 text-xs font-bold ${
+                            doc.isFemaleDentist
+                              ? 'bg-slate-900 text-white'
+                              : 'border border-teal-200 bg-teal-50 text-teal-800'
+                          }`}
+                        >
+                          {doc.specialtyBadge}
+                        </span>
+                      </div>
+
+                      <p className="mt-5 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        {doc.bio}
                       </p>
-                      <div className="mt-3 flex flex-wrap gap-2">
+
+                      <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+                        {doc.approachPoints.map((point) => (
+                          <li
+                            key={point}
+                            className="flex items-start gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3.5 text-xs leading-relaxed text-slate-700"
+                          >
+                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+                          Best For:
+                        </span>
                         {doc.bestFor.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800"
+                            className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-800"
                           >
                             {tag}
                           </span>
                         ))}
                       </div>
-                    </div>
 
-                    <div className="mt-6">
                       <Link
                         href={`/book?doctor=${encodeURIComponent(doc.name)}`}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-teal-700 sm:text-sm"
+                        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-teal-700 sm:text-sm"
                       >
                         Request {doc.name}
                         <ArrowRight className="h-3.5 w-3.5" />

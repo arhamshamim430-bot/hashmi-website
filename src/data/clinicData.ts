@@ -16,6 +16,8 @@ export interface DoctorProfile {
   id: string;
   slug: string;
   name: string;
+  title: string;
+  image: string;
   role: string;
   specialtyBadge: string;
   highlightNote: string;
@@ -244,28 +246,15 @@ export const DENTAL_SERVICES: DentalService[] = [
 
 export const DOCTORS_TEAM: DoctorProfile[] = [
   {
-    id: 'dr-hamza',
-    slug: 'dr-hamza',
-    name: 'Dr. Hamza',
-    role: 'Dental Surgeon · Patient Comfort Lead',
-    specialtyBadge: 'Great with First-Time & Nervous Patients',
-    highlightNote: 'Understanding, patient & reassuring',
-    bio: 'Dr. Hamza is widely appreciated by patients visiting a dentist for the very first time or dealing with dental anxiety. He takes time to listen without judgment, explains every step clearly, and ensures you feel in control throughout your visit.',
-    bestFor: ['First-Time Visits', 'Nervous Patients', 'Checkups & Fillings'],
-    approachPoints: [
-      'Never rushes consultations — answers every question patiently',
-      'Breaks down treatment options and fair pricing upfront',
-      'Calm pacing tailored for anxious adults and young patients',
-    ],
-  },
-  {
     id: 'dr-uzair',
     slug: 'dr-uzair',
-    name: 'Dr. Uzair',
-    role: 'Dental Surgeon · Root Canal & Restorative Care',
+    name: 'Dr. Uzair Ahmed',
+    title: 'Leading Dentist',
+    image: '/images/doctors/dr-uzair-poster.jpg',
+    role: 'Leading Dentist · Root Canal & Restorative Care',
     specialtyBadge: 'Known for Painless Root Canals',
     highlightNote: 'Gentle approach & crystal-clear explanations',
-    bio: 'Patients specifically recommend Dr. Uzair for turning dreaded root canal treatments into calm, painless experiences. His gentle hand and habit of explaining procedures step by step help patients relax from the first minute.',
+    bio: 'Patients specifically recommend Dr. Uzair Ahmed for turning dreaded root canal treatments into calm, painless experiences. His gentle hand and habit of explaining procedures step by step help patients relax from the first minute.',
     bestFor: ['Painless Root Canals (RCT)', 'Toothache Relief', 'Crowns & Restorations'],
     approachPoints: [
       'Careful pain-free anesthesia technique before starting',
@@ -276,17 +265,36 @@ export const DOCTORS_TEAM: DoctorProfile[] = [
   {
     id: 'dr-hiraz',
     slug: 'dr-hiraz',
-    name: 'Dr. Hiraz',
-    role: 'Dental Surgeon · Female & Family Dentistry',
+    name: 'Dr. Hiraz Owais',
+    title: 'General Dentist',
+    image: '/images/doctors/dr-hiraz-poster.jpg',
+    role: 'General Dentist · Female & Family Dentistry',
     specialtyBadge: 'Female Dentist Available',
     highlightNote: 'Kind, soft-spoken & trusted by families',
     isFemaleDentist: true,
-    bio: 'Dr. Hiraz provides a warm, welcoming space for female patients, mothers, and families seeking a kind, soft-spoken female dentist in Nazimabad. Her gentle manner makes routine checkups and family visits completely stress-free.',
+    bio: 'Dr. Hiraz Owais provides a warm, welcoming space for female patients, mothers, and families seeking a kind, soft-spoken female dentist in Nazimabad. Her gentle manner makes routine checkups and family visits completely stress-free.',
     bestFor: ['Female Patients', 'Family & Kids Care', 'Scaling & Checkups'],
     approachPoints: [
       'Soft-spoken, respectful communication for complete comfort',
       'Ideal choice for female patients preferring a lady dentist',
       'Preventive focus to keep the whole family smiling',
+    ],
+  },
+  {
+    id: 'dr-hamza',
+    slug: 'dr-hamza',
+    name: 'Dr. Hamza Waheed',
+    title: 'General Dentist',
+    image: '/images/doctors/dr-hamza-poster.jpg',
+    role: 'General Dentist · Patient Comfort Lead',
+    specialtyBadge: 'Great with First-Time & Nervous Patients',
+    highlightNote: 'Understanding, patient & reassuring',
+    bio: 'Dr. Hamza Waheed is widely appreciated by patients visiting a dentist for the very first time or dealing with dental anxiety. He takes time to listen without judgment, explains every step clearly, and ensures you feel in control throughout your visit.',
+    bestFor: ['First-Time Visits', 'Nervous Patients', 'Checkups & Fillings'],
+    approachPoints: [
+      'Never rushes consultations — answers every question patiently',
+      'Breaks down treatment options and fair pricing upfront',
+      'Calm pacing tailored for anxious adults and young patients',
     ],
   },
 ];
