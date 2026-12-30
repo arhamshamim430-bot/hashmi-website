@@ -172,7 +172,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SOFT PEARL WASH: METRICS + INTERACTIVE SYMPTOM FINDER */}
+      {/* 2ND SECTION (SOFT PEARL WASH): TRUST METRICS + MEET OUR DOCTORS */}
       <section className="bg-clinic-soft-wash border-b border-slate-200">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-22">
           {/* High-Contrast White Metric Cards */}
@@ -206,142 +206,8 @@ export default function HomePage() {
             </SubtleCard>
           </div>
 
-          {/* Interactive Symptom & Dental Arch Guide */}
-          <GentleReveal className="mt-14 mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] text-teal-800 uppercase">
-                <Sparkles className="h-3.5 w-3.5" />
-                Interactive Patient Guide
-              </span>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-                Not sure which treatment you need?
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Tap what you are experiencing to see what it usually means, how we keep it
-                painless, and which dentist at our Nazimabad clinic fits best.
-              </p>
-            </div>
-          </GentleReveal>
-
-          <GentleReveal delay={0.05}>
-            <InteractiveDentalSymptomChecker />
-          </GentleReveal>
-        </div>
-      </section>
-
-      {/* CLINICAL STANDARDS + 3-STEP VISIT JOURNEY (CRISP WHITE) */}
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-22">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <GentleReveal className="lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-slate-200 bg-white p-1.5 shadow-lg shadow-slate-900/[0.05]">
-                <div className="relative h-full w-full overflow-hidden rounded-[20px]">
-                  <Image
-                    src="/images/clinic-lounge.jpg"
-                    alt="Consultation lounge at Hashmi Dental Clinic"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                  />
-                </div>
-              </div>
-            </GentleReveal>
-
-            <GentleReveal delay={0.06} className="lg:col-span-7">
-              <p className="text-xs font-bold tracking-[0.14em] text-teal-800 uppercase">
-                Why Families Trust Us
-              </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-                Hygiene, honest advice, and zero-fear dental visits.
-              </h2>
-
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {CLINIC_HIGHLIGHTS.map((item, idx) => (
-                  <SubtleCard
-                    key={item.title}
-                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-2xs transition-colors hover:bg-white"
-                  >
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 font-mono text-xs font-bold text-white">
-                      0{idx + 1}
-                    </span>
-                    <h3 className="mt-3 text-base font-bold text-slate-950">{item.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                      {item.description}
-                    </p>
-                  </SubtleCard>
-                ))}
-              </div>
-            </GentleReveal>
-          </div>
-
-          {/* 3-Step Patient Journey */}
-          <GentleReveal delay={0.08} className="mt-16">
-            <div className="rounded-3xl border border-slate-200 bg-slate-50/80 p-7 shadow-xs sm:p-10">
-              <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-6 sm:flex-row sm:items-center">
-                <div>
-                  <p className="text-xs font-bold tracking-[0.14em] text-teal-800 uppercase">
-                    How Every Visit Works
-                  </p>
-                  <h3 className="mt-1 text-2xl font-bold text-slate-950">
-                    Built especially for first-time &amp; nervous patients
-                  </h3>
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800">
-                  <ShieldCheck className="h-4 w-4 text-teal-700" />
-                  Zero-pressure consultation
-                </span>
-              </div>
-
-              <div className="mt-7 grid gap-6 md:grid-cols-3">
-                {VISIT_STEPS.map((item) => (
-                  <div
-                    key={item.step}
-                    className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs"
-                  >
-                    <span className="font-mono text-xs font-bold text-teal-800">
-                      STEP {item.step}
-                    </span>
-                    <h4 className="mt-1.5 text-lg font-bold text-slate-950">{item.title}</h4>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </GentleReveal>
-        </div>
-      </section>
-
-      {/* INTERACTIVE TREATMENT EXPLORER (SOFT PEARL WASH) */}
-      <section className="bg-clinic-soft-wash border-b border-slate-200">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-22">
-          <GentleReveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold tracking-[0.14em] text-teal-800 uppercase">
-                Treatments &amp; Care Guide
-              </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-                Every dental procedure explained simply.
-              </h2>
-            </div>
-            <Link
-              href="/treatments"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-2xs transition-colors hover:border-slate-900"
-            >
-              View All 8 Treatments
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </GentleReveal>
-
-          <GentleReveal delay={0.05}>
-            <InteractiveTreatmentShowcase />
-          </GentleReveal>
-        </div>
-      </section>
-
-      {/* MEET OUR DOCTORS (CRISP WHITE) */}
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-22">
-          <GentleReveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          {/* Meet Our Doctors */}
+          <GentleReveal className="mt-14 mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <p className="text-xs font-bold tracking-[0.14em] text-teal-800 uppercase">
                 Trusted Clinical Team
@@ -413,6 +279,140 @@ export default function HomePage() {
               </GentleReveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* INTERACTIVE SYMPTOM FINDER (CRISP WHITE) */}
+      <section className="border-b border-slate-200 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-22">
+          <GentleReveal className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] text-teal-800 uppercase">
+                <Sparkles className="h-3.5 w-3.5" />
+                Interactive Patient Guide
+              </span>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+                Not sure which treatment you need?
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                Tap what you are experiencing to see what it usually means, how we keep it
+                painless, and which dentist at our Nazimabad clinic fits best.
+              </p>
+            </div>
+          </GentleReveal>
+
+          <GentleReveal delay={0.05}>
+            <InteractiveDentalSymptomChecker />
+          </GentleReveal>
+        </div>
+      </section>
+
+      {/* CLINICAL STANDARDS + 3-STEP VISIT JOURNEY (SOFT PEARL WASH) */}
+      <section className="bg-clinic-soft-wash border-b border-slate-200">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-22">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <GentleReveal className="lg:col-span-5">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-slate-200 bg-white p-1.5 shadow-lg shadow-slate-900/[0.05]">
+                <div className="relative h-full w-full overflow-hidden rounded-[20px]">
+                  <Image
+                    src="/images/clinic-lounge.jpg"
+                    alt="Consultation lounge at Hashmi Dental Clinic"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                  />
+                </div>
+              </div>
+            </GentleReveal>
+
+            <GentleReveal delay={0.06} className="lg:col-span-7">
+              <p className="text-xs font-bold tracking-[0.14em] text-teal-800 uppercase">
+                Why Families Trust Us
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+                Hygiene, honest advice, and zero-fear dental visits.
+              </h2>
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {CLINIC_HIGHLIGHTS.map((item, idx) => (
+                  <SubtleCard
+                    key={item.title}
+                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-shadow hover:shadow-sm"
+                  >
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 font-mono text-xs font-bold text-white">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="mt-3 text-base font-bold text-slate-950">{item.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                      {item.description}
+                    </p>
+                  </SubtleCard>
+                ))}
+              </div>
+            </GentleReveal>
+          </div>
+
+          {/* 3-Step Patient Journey */}
+          <GentleReveal delay={0.08} className="mt-16">
+            <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-xs sm:p-10">
+              <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-6 sm:flex-row sm:items-center">
+                <div>
+                  <p className="text-xs font-bold tracking-[0.14em] text-teal-800 uppercase">
+                    How Every Visit Works
+                  </p>
+                  <h3 className="mt-1 text-2xl font-bold text-slate-950">
+                    Built especially for first-time &amp; nervous patients
+                  </h3>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-800">
+                  <ShieldCheck className="h-4 w-4 text-teal-700" />
+                  Zero-pressure consultation
+                </span>
+              </div>
+
+              <div className="mt-7 grid gap-6 md:grid-cols-3">
+                {VISIT_STEPS.map((item) => (
+                  <div
+                    key={item.step}
+                    className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5"
+                  >
+                    <span className="font-mono text-xs font-bold text-teal-800">
+                      STEP {item.step}
+                    </span>
+                    <h4 className="mt-1.5 text-lg font-bold text-slate-950">{item.title}</h4>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </GentleReveal>
+        </div>
+      </section>
+
+      {/* INTERACTIVE TREATMENT EXPLORER (CRISP WHITE) */}
+      <section className="border-b border-slate-200 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-22">
+          <GentleReveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold tracking-[0.14em] text-teal-800 uppercase">
+                Treatments &amp; Care Guide
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+                Every dental procedure explained simply.
+              </h2>
+            </div>
+            <Link
+              href="/treatments"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-2xs transition-colors hover:border-slate-900"
+            >
+              View All 8 Treatments
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </GentleReveal>
+
+          <GentleReveal delay={0.05}>
+            <InteractiveTreatmentShowcase />
+          </GentleReveal>
         </div>
       </section>
 
